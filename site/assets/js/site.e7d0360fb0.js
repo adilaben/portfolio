@@ -66,6 +66,8 @@
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); show(cur + 1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); }
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && ids[cur] === 'work') { e.preventDefault(); const w = $$('.wi'); const n = (wCur + (e.key === 'ArrowDown' ? 1 : -1) + w.length) % w.length; w[n].click(); }
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && ids[cur] === 'path') { e.preventDefault(); const vis = pBars.filter(b => !b.hidden); const k = vis.indexOf(pBars[pSel]); const nb = vis[(k + (e.key === 'ArrowDown' ? 1 : -1) + vis.length) % vis.length]; if (nb) nb.click(); }
     if (e.key === 'Home' && t === d.body) show(0);
     if (e.key === 'End' && t === d.body) show(chaps.length - 1);
   });
@@ -153,6 +155,14 @@
   });
   paintTheme();
 
+  /* ---------- copy email */
+  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const txt = b.dataset.copy, lab = b.querySelector('.cm-t'), live = $('[data-copy-live]'), was = lab.textContent;
+    try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = d.createElement('textarea'); ta.value = txt; d.body.appendChild(ta); ta.select(); try { d.execCommand('copy'); } catch (x) {} ta.remove(); }
+    b.classList.add('done'); lab.textContent = b.dataset.done; if (live) live.textContent = b.dataset.done;
+    setTimeout(() => { b.classList.remove('done'); lab.textContent = was; if (live) live.textContent = ''; }, 1800);
+  }));
+
   /* ---------- lightbox (zoom) */
   const lb = $('.lb'), lbStage = $('.lb-stage'), lbCap = $('.lb-cap');
   let lbG = null, lbI = 0, lbBack = null;
@@ -169,7 +179,7 @@
       paintPv();
     } else {
       const els = groups[lbG](), el = els[lbI], im = el.querySelector('img');
-      const big = d.createElement('img'); big.src = im.currentSrc || im.src; big.alt = im.alt; lbStage.appendChild(big);
+      const big = d.createElement('img'); big.src = el.dataset.full || im.currentSrc || im.src; big.alt = im.alt; lbStage.appendChild(big);
       lbCap.textContent = el.dataset.cap + ' · ' + (lbI + 1) + ' / ' + els.length;
     }
   };

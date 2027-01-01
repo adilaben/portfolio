@@ -223,7 +223,7 @@ em{font-style:normal}
 .card{position:absolute;padding:0;border:0;background:none;cursor:zoom-in;transform:rotate(var(--r));transition:transform .5s var(--ease)}
 .card:hover{transform:rotate(0) scale(1.06);z-index:5}
 .is-active .card{animation:deal 1s var(--ease) both}
-.card>span{position:relative;display:block;border-radius:10px;overflow:hidden;background:var(--card);padding:6px;box-shadow:0 30px 60px -28px rgba(0,0,0,.5)}
+.card>span{position:relative;display:block;border-radius:8px;overflow:hidden;background:var(--card);padding:5px;box-shadow:0 30px 60px -28px rgba(0,0,0,.5)}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
 .flow span{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);font-size:14px;font-weight:500}
 .flow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -238,6 +238,15 @@ em{font-style:normal}
 .links{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:16px;font-size:15px}
 .links a{padding:8px 0}
 .copy{margin-top:28px;font-size:13px;color:var(--mut)}
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:clamp(18px,5cqh,40px)}
+.mailrow .mail{margin-top:0}
+.copy-mail{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ln);background:var(--card);cursor:pointer;font-size:14px;font-weight:500;transition:border-color .3s,background-color .3s}
+.copy-mail:hover{border-color:var(--ink)}
+.copy-mail svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.copy-mail.done{border-color:var(--acc);color:var(--acc)}
+.kbd{display:none;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--mut)}
+@media (hover:hover) and (pointer:fine){.kbd{display:flex}}
+.kbd kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:6px;border:1px solid var(--ln);background:var(--card);font:600 11px var(--sans);color:var(--ink)}
 
 /* ---------- lightbox */
 .lb{position:fixed;inset:0;z-index:60;background:rgba(8,8,10,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:clamp(14px,3vw,40px)}
