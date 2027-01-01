@@ -82,10 +82,11 @@
   const wItems = $$('.wl li'), wPrev = $$('.pvi');
   $$('.wi').forEach((b, i) => b.addEventListener('click', () => {
     wItems.forEach((li, k) => { li.classList.toggle('is-on', k === i); li.querySelector('.wi').setAttribute('aria-expanded', k === i ? 'true' : 'false'); });
-    wPrev.forEach((p, k) => p.classList.toggle('is-on', k === i));
+    wPrev.forEach((p, k) => { p.classList.toggle('is-on', k === i); p.inert = k !== i; });
     wCur = i;
   }));
   let wCur = 0;
+  wPrev.forEach((p, k) => { p.inert = k !== 0; });
   const S = { ba: 40, wk: 0, pt: 0 };
   const paintPv = () => {
     $$('.pv, .lb-work > div').forEach(el => {
