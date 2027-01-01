@@ -295,3 +295,29 @@ em{font-style:normal}
   .wi .m .conf{font-size:12px}
 }
 @media print{.ghost,.chapters,.actions{display:none}.js .app{height:auto}.js .chap{position:relative;display:block;padding:32px 0}}
+
+/* side projects: three live apps */
+.pgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6cqw,22px);margin-top:clamp(16px,4cqh,32px)}
+.proj{display:flex;flex-direction:column;min-width:0;border-radius:20px;border:1px solid var(--ln);background:var(--card);overflow:hidden;transition:transform .5s var(--ease),border-color .3s,background-color .5s}
+.proj:hover{transform:translateY(-4px);border-color:var(--ink)}
+.proj .thumb{width:100%;border-radius:0;border-bottom:1px solid var(--ln)}
+.proj .kind{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:999px;background:var(--card);color:var(--ink);font-size:11.5px;font-weight:600;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.pbody{display:flex;flex-direction:column;gap:6px;flex:1;padding:clamp(14px,1.6cqw,20px)}
+.ptitle{display:flex;align-items:baseline;gap:10px;min-width:0}
+.pn{font:500 12px ui-monospace,Menlo,monospace;color:var(--mut)}
+.proj h3{font-size:clamp(18px,1.7cqw,24px);font-weight:500;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proj p{margin:0}
+.pitch{font-size:clamp(14px,1.2cqw,16px);font-weight:500}
+.proj .pd{font-size:13.5px;line-height:1.5;color:var(--soft)}
+.proj .stack{font-size:12px;color:var(--mut);margin-top:2px}
+.pacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.btn-app,.btn-code{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:500;text-decoration:none;transition:background-color .2s,border-color .2s,color .2s}
+.btn-app{background:var(--ink);color:var(--bg)}
+.btn-app:hover{background:var(--acc);color:#fff}
+.btn-code{border:1px solid var(--ln);color:var(--ink);padding:0 14px}
+.btn-code:hover{border-color:var(--ink)}
+.btn-code svg{width:15px;height:15px;fill:currentColor}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@container (max-height:640px){.proj .pd{display:none}}
+@media (max-width:900px){.pgrid3{grid-template-columns:minmax(0,1fr)}.proj{flex-direction:row}.proj .thumb{width:42%;flex:none;aspect-ratio:16/10;border-bottom:0;border-right:1px solid var(--ln)}}
+@media (max-width:560px){.proj{flex-direction:column}.proj .thumb{width:100%;border-right:0;border-bottom:1px solid var(--ln)}}
