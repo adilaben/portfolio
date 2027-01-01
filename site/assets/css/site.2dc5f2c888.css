@@ -144,6 +144,7 @@ em,.i{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:
 .pcard .stack{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pcard .code{flex:none;font-size:14px;color:var(--mut);transition:color .3s}
 .pcard:hover .code{color:var(--ink)}
+.pcard .code.live{color:var(--acc);font-size:12px;font-weight:500}
 .pcard p{font-size:13.5px;line-height:1.45;color:var(--soft)}
 @container (max-height:560px){.pcard p{display:none}}
 
