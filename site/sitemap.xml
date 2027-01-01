@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.adilaben.com/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adilaben.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.adilaben.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adilaben.com/"/>
+  </url>
+  <url>
+    <loc>https://www.adilaben.com/fr/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adilaben.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.adilaben.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adilaben.com/"/>
+  </url>
+</urlset>
